@@ -75,7 +75,14 @@ jobs:
           GRACE: ${{ inputs.grace }}
           SIM_IDLE: ${{ inputs.simulator_idle }}
           KEEP: ${{ inputs.keep }}
+          RUNS_ON: ${{ inputs.runs_on }}
         run: |
+          # A Mac rented by the minute (Blacksmith, Instabox) is the job's
+          # own, like a GitHub-hosted one, but reports itself as self-hosted:
+          # its provider's label says which it is.
+          if [ -n "$RUNS_ON" ] && jq -e '[.] | flatten | any(.[]; type == "string" and test("^(blacksmith-[0-9]+vcpu-macos|instabox-macos)"))' <<< "$RUNS_ON" >/dev/null 2>&1; then
+            export MOBAI_RENTED_MAC=true
+          fi
           if [ "$KEEP" = "true" ]; then
             mobai-ci runner --host-id "$HOST_ID" --keep --duration "${SIM_IDLE:-10m}" --label "$GITHUB_REPOSITORY"
           else
