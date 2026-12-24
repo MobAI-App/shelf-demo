@@ -46,7 +46,7 @@ public class MainActivity extends Activity {
         LinearLayout page = page();
         page.setGravity(Gravity.CENTER);
         page.addView(text("Shelf", 44, INK, true));
-        page.addView(text("Small goods for slow mornings.", 16, GREY, false));
+        page.addView(text("Small goods for slow mornings", 16, GREY, false));
         page.addView(button("Sign in", v -> signIn()));
         show(page, false);
     }

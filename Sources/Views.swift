@@ -26,7 +26,7 @@ struct WelcomeView: View {
                 .overlay(RoundedRectangle(cornerRadius: 28).stroke(.ink, lineWidth: 2))
             Text("Shelf")
                 .font(.system(size: 44, weight: .heavy, design: .rounded))
-            Text("Small goods for slow mornings.")
+            Text("Small goods for slow mornings")
                 .foregroundStyle(.secondary)
             Spacer()
             NavigationLink("Sign in") { SignInView() }
