@@ -11,6 +11,7 @@ import android.view.ViewGroup.LayoutParams;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -87,7 +88,10 @@ public class MainActivity extends Activity {
             if (cart.containsKey(p)) {
                 row.addView(text("Added", 15, 0xFF2E9E4F, true));
             } else {
-                Button add = button("+", v -> { cart.merge(p, 1, Integer::sum); shop(); });
+                ImageButton add = new ImageButton(this);
+                add.setImageResource(android.R.drawable.ic_input_add);
+                add.setBackground(box(INK, INK, 24));
+                add.setOnClickListener(v -> { cart.merge(p, 1, Integer::sum); shop(); });
                 add.setContentDescription("Add " + p.name + " to cart");
                 row.addView(add, new LinearLayout.LayoutParams(dp(48), dp(48)));
             }
