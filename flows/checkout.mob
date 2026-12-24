@@ -1,0 +1,13 @@
+# Buy one item
+app "run.mobai.shelf" fresh
+tap "Sign in"
+wait_for "Email"
+type "Email" → "alice@example.com"
+type "Password" → "hunter22"
+tap "Get started"
+wait_for "Welcome, Alice"
+tap "Add Ceramic mug to cart"
+tap "Cart" type:button
+wait_for "Total"
+tap "Checkout"
+assert_exists "Order placed"

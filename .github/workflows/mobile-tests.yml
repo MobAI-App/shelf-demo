@@ -1,0 +1,66 @@
+name: Mobile tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: mobile-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: MobAI-App/mobai-ci@v1
+        with:
+          boot-sim: true
+
+      - name: Build app (Debug, simulator)
+        run: |
+          xcodebuild -project Shelf.xcodeproj -scheme Shelf \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug -derivedDataPath build build
+          echo "APP_PATH=$(find build/Build/Products -name '*.app' -type d | head -1)" >> "$GITHUB_ENV"
+
+      - name: Run tests
+        run: |
+          mobai-ci test ./flows --app "$APP_PATH" \
+            --device "$MOBAI_SIM_UDID" --wait-device 4m --output reports
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobai-reports-ios
+          path: reports
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: MobAI-App/mobai-ci@v1
+        with:
+          boot-emu: true
+          emu-api: "35"
+
+      - name: Build app
+        run: |
+          cd android && ./gradlew assembleDebug
+          echo "APP_PATH=$PWD/app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_ENV"
+
+      - name: Run tests
+        run: |
+          mobai-ci test ./flows --app "$APP_PATH" \
+            --device "$MOBAI_EMU_SERIAL" --wait-device 4m --output reports
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobai-reports-android
+          path: reports
