@@ -1,5 +1,6 @@
 # Sign in with the test account
 app "run.mobai.shelf" fresh
+wait_for "Sign in"
 tap "Sign in"
 wait_for "Email"
 type "Email" → "alice@example.com"

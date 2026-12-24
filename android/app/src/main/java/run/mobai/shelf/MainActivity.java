@@ -8,6 +8,7 @@ import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup.LayoutParams;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -61,6 +62,7 @@ public class MainActivity extends Activity {
         page.addView(button("Get started", v -> {
             String name = email.getText().toString().split("@")[0];
             if (name.isEmpty()) return;
+            getSystemService(InputMethodManager.class).hideSoftInputFromWindow(v.getWindowToken(), 0);
             user = name.substring(0, 1).toUpperCase(Locale.US) + name.substring(1);
             shop();
         }));
