@@ -1,12 +1,14 @@
 # Add an item and see it in the cart
 app "run.mobai.shelf" fresh
+wait_for "Sign in"
 tap "Sign in"
 wait_for "Email"
 type "Email" → "alice@example.com"
 type "Password" → "hunter22"
 tap "Get started"
 wait_for "Welcome, Alice"
+wait_for "Add Ceramic mug to cart"
 tap "Add Ceramic mug to cart"
 tap "Cart" type:button
-assert_exists "Total"
+wait_for "Total"
 assert_exists "$18.00"
