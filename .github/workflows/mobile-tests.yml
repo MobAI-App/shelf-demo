@@ -49,6 +49,11 @@ jobs:
           boot-emu: true
           emu-api: "35"
 
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Build app
         run: |
           cd android && ./gradlew assembleDebug
