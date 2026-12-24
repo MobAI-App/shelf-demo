@@ -206,7 +206,7 @@ struct CartView: View {
                         .accessibilityElement(children: .combine)
                     }
                     Section {
-                        Button("Checkout") { store.checkout() }
+                        Button("Place order") { store.checkout() }
                             .buttonStyle(PrimaryButton())
                             .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets())
